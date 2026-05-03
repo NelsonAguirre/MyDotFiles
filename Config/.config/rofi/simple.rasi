@@ -1,0 +1,124 @@
+/*
+ * simple.rasi — Tema minimalista de lista vertical
+ *
+ * Diseño: Pantalla completa con la lista centrada verticalmente.
+ * Cada entrada es una línea de texto sin iconos.
+ *
+ * Características:
+ *   - Ventana fullscreen con fondo semitransparente
+ *   - Lista de resultados centrada en pantalla
+ *   - Selección resalta el fondo del texto (@bg2)
+ *   - Scrollbar oculto para limpieza visual
+ *
+ * Basado en: Hashino/dotfiles
+ */
+
+/* ── Configuración global ────────────────────────────────────── */
+configuration {
+	display-run: " ";
+	icon-theme: "Papirus-Dark";
+	fixed-num-lines: false;
+	font: "JetBrainsMono Nerd Font Regular 12";
+}
+
+@import "colors"
+
+/* ── Scrollbar oculto ────────────────────────────────────────── */
+scrollbar {
+	width: 0;
+	handle-width: 0;
+}
+
+/* ── Ventana: pantalla completa con fondo semitransparente ───── */
+window {
+	fullscreen: true;
+	background-color: @black;
+	border: 0;
+	padding: 38% 40% 25% 40%;
+	children: [mainbox];
+}
+
+/* ── Contenedor principal: centra inputbar + listview ─────────── */
+mainbox {
+	y-offset: 0%;
+	location: center;
+	anchor: north;
+	spacing: 3;
+	background-color: @transparent;
+	border: 0;
+	transparency: "real";
+	children: [inputbar, listview];
+}
+
+/* ── Barra de entrada: prompt + campo de texto ───────────────── */
+inputbar {
+	background-color: @bg;
+	text-color: @fg;
+	children: [prompt, entry];
+}
+
+prompt {
+	background-color: @transparent;
+	text-color: @fg;
+	padding: 0.5em 0.5em 0.5em 0.5em;
+	border: 0;
+}
+
+entry {
+	background-color: @transparent;
+	text-color: @fg;
+	placeholder: "";
+	padding: 0.5em 0 0.5em 0;
+	border: 0;
+}
+
+/* ── Lista de resultados ─────────────────────────────────────── */
+listview {
+	background-color: @transparent;
+	cycle: false;
+	dynamic: true;
+	padding: 0 0 0 0;
+	border: 0;
+	columns: 1;
+	spacing: 0;
+	children: [element];
+}
+
+/* ── Elemento individual ─────────────────────────────────────── */
+element {
+	padding: 0px;
+	border: 0;
+}
+
+element selected {
+	background-color: @transparent;
+	text-color: @fg;
+	border: 0;
+}
+
+/* ── Iconos (oculto pero definido para compatibilidad) ───────── */
+element-icon {
+	background-color: @bg;
+	border: 0;
+	size: 24px;
+}
+
+element-icon selected {
+	background-color: @bg2;
+	border: 0;
+}
+
+/* ── Texto del elemento ──────────────────────────────────────── */
+element-text {
+	background-color: @bg;
+	text-color: @fg;
+	padding: 0.25em 0.2em 0.25em 0.2em;
+	border: 0;
+}
+
+element-text selected {
+	background-color: @bg2;
+	text-color: @fg;
+	padding: 0.2em 0.2em 0.2em 0.2em;
+	border: 0;
+}

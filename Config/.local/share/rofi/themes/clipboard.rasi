@@ -1,0 +1,122 @@
+/**
+ * clipboard.rasi - Tema minimalista blanco y negro para visualizador de atajos
+ * Colores: blanco, negro y tonos de gris
+ * Fondo oscurecido mediante transparencia
+ */
+
+configuration {
+    show-icons: true;
+    icon-theme: "Adwaita";
+    hide-scrollbar: false;
+    max-history-rows: 0;
+}
+
+window {
+    /* JetBrainsMono Nerd Font para iconos (los emojis pueden no renderizarse sin fuente adicional) */
+    font: "JetBrainsMono Nerd Font 10";
+    /* Fondo negro semi-transparente para efecto de oscurecido */
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 2px;
+    border-radius: 12px;
+    border-color: #333333;
+    padding: 0px;
+    margin: 0px;
+    width: 35em;
+    height: 35em;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    background-color: transparent;
+}
+
+inputbar {
+    background-color: #1a1a1a;
+    padding: 10px;
+    border: 0px;
+    border-radius: 8px;
+    margin: 10px;
+    children: [ entry ];
+}
+
+entry {
+    background-color: transparent;
+    text-color: #ffffff;
+    placeholder-color: #888888;
+    font: "JetBrainsMono Nerd Font 10";
+    padding: 5px;
+    border: 0px;
+    border-radius: 5px;
+}
+
+listview {
+    background-color: transparent;
+    margin: 0px 10px 10px 10px;
+    border: 0px;
+    border-radius: 0px;
+    spacing: 2px;
+    lines: 13;
+    columns: 1;
+    cycle: false;
+    dynamic: true;
+}
+
+element {
+    background-color: transparent;
+    text-color: #e0e0e0;
+    border: 0px;
+    border-radius: 5px;
+    padding: 6px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: #e0e0e0;
+}
+
+element selected.normal {
+    background-color: #333333;
+    text-color: #ffffff;
+    border: 0px;
+    border-radius: 5px;
+}
+
+element alternate.normal {
+    background-color: #1a1a1a;
+    text-color: #e0e0e0;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 1.5em;
+    padding: 0px 5px 0px 0px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+scrollbar {
+    handle-color: #555555;
+    handle-width: 4px;
+    border: 0px;
+    border-radius: 0px;
+    background-color: transparent;
+    margin: 0px;
+}
+
+/* Colores base - Blanco, Negro y Grises */
+* {
+    background: #000000;
+    background-color: #000000;
+    text-color: #e0e0e0;
+    text-color-alt: #888888;
+    border-color: #333333;
+    inputbar-bg: #1a1a1a;
+    selected-bg: #333333;
+    selected-text: #ffffff;
+    alternate-bg: #1a1a1a;
+    scrollbar-handle: #555555;
+}

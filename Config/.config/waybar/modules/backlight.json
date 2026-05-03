@@ -1,0 +1,12 @@
+{
+  "backlight": {
+    "rotate": 0,
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8.4'>{icon} {percent}%</span>",
+    "format-icons": ["", "", "", "", "", "", "", "", ""],
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "min-length": 6,
+    "tooltip": true,
+    "tooltip-format": "Backlight: {icon} {percent}%"
+  }
+}

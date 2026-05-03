@@ -1,0 +1,23 @@
+{
+  "pulseaudio": {
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8.4'>{icon} {volume}%</span>",
+    "rotate": 0,
+    "format-muted": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰝟</span>",
+    "on-click": "pavucontrol-qt -t 3 || pavucontrol -t 3",
+    "on-click-right": "pamixer --get-volume-human",
+    "on-click-middle": "pamixer -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "tooltip-format": "{icon} {desc} // {volume}%",
+    "scroll-step": 5,
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""]
+    }
+  }
+}

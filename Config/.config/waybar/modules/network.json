@@ -1,0 +1,11 @@
+{
+  "network": {
+    "tooltip": true,
+    "format-wifi": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰖩 </span>",
+    "format-ethernet": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰈀 </span>",
+    "tooltip-format": "WiFi: {essid}\nSignal: {signalStrength}%",
+    "format-linked": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰈀 {ifname} (No IP)</span>",
+    "format-disconnected": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰂐 </span>",
+    "interval": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "layer": "top",
+    "height": 0,
+    "exclusive": true,
+    "passthrough": false,
+    "reload_style_on_change": true,
+    "include": [
+        "$HOME/.config/waybar/modules/*.json",
+        "$HOME/.config/waybar/includes/includes.json"
+    ],
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "backlight",
+        "network",
+        "pulseaudio",
+        "battery"
+    ]
+}

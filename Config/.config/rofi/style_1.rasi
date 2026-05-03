@@ -1,0 +1,71 @@
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+* {
+    selected-normal-background: #1a1a2e;
+    selected-normal-foreground: #ffffff;
+    urgent-background: #ff6b6b;
+    active: #00d4aa;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 600px;
+    border-color: #2a2a2a;
+    border: 2px solid;
+    padding: 16px;
+    background-color: #0d0d0d;
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 10px;
+    background-color: #161616;
+}
+
+prompt {
+    text-color: #00d4aa;
+}
+
+entry {
+    placeholder: "Buscar...";
+    placeholder-color: #666666;
+    text-color: #e0e0e0;
+}
+
+listview {
+    lines: 8;
+    padding: 4px 0;
+    spacing: 2px;
+    background-color: transparent;
+}
+
+element {
+    padding: 10px 12px;
+    spacing: 12px;
+    background-color: transparent;
+    text-color: #e0e0e0;
+}
+
+element normal {
+    background-color: transparent;
+    text-color: #e0e0e0;
+}
+
+element selected {
+    background-color: #1a1a2e;
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 28px;
+}
+
+scrollbar {
+    handle-width: 4px;
+}

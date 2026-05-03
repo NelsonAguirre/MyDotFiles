@@ -1,0 +1,15 @@
+{
+  "memory": {
+    "states": { "c": 90, "h": 60, "m": 30 },
+    "interval": 30,
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8.4'> {used}GB</span>",
+    "rotate": 0,
+    "format-m": "<span font_desc='JetBrainsMono Nerd Font 8.4'> {used}GB</span>",
+    "format-h": "<span font_desc='JetBrainsMono Nerd Font 8.4'> {used}GB</span>",
+    "format-c": "<span font_desc='JetBrainsMono Nerd Font 8.4'> {used}GB</span>",
+    "format-alt": "<span font_desc='JetBrainsMono Nerd Font 8.4'> {percentage}%</span>",
+    "max-length": 10,
+    "tooltip": true,
+    "tooltip-format": " Memory: {percentage}%\n Used: {used:0.2f}GB / {total:0.2f}GB"
+  }
+}

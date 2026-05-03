@@ -1,0 +1,15 @@
+/*
+ * config.rasi — Archivo de configuración principal de Rofi
+ *
+ * Este es el archivo que Rofi busca por defecto cuando se usa
+ * "-theme config". Actualmente importa el tema "simple" (lista vertical).
+ *
+ * Para cambiar el tema por defecto, reemplaza "simple" por "iconic":
+ *   @import "iconic"
+ *
+ * Temas disponibles:
+ *   simple  — Lista vertical centrada en pantalla completa (usado por defecto)
+ *   iconic  — Grid compacto de 4 columnas con iconos grandes
+ */
+
+@import "simple"

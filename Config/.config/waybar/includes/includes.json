@@ -1,0 +1,12 @@
+{
+    "include": [
+        "$HOME/.config/waybar/modules/cpu.json",
+        "$HOME/.config/waybar/modules/memory.json",
+        "$HOME/.config/waybar/modules/backlight.json",
+        "$HOME/.config/waybar/modules/network.json",
+        "$HOME/.config/waybar/modules/pulseaudio.json",
+        "$HOME/.config/waybar/modules/battery.json",
+        "$HOME/.config/waybar/modules/custom/power.json"
+    ],
+    "position": "top"
+}

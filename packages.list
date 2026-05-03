@@ -1,0 +1,84 @@
+# System Utilities
+brightnessctl
+playerctl
+udiskie
+libnotify
+xdotool
+jq
+zoxide
+imagemagick
+luarocks
+nvm
+xdg-user-dirs
+
+# Fonts
+ttf-jetbrains-mono-nerd
+maplemono-nf
+noto-fonts-emoji
+font-manager
+
+# Notification
+dunst
+
+# Screenshot & Screen Tools
+grim
+grimblast-git
+slurp
+satty
+wf-recorder
+hyprsunset
+
+# Qt Theming
+kvantum
+kvantum-qt5
+qt5ct
+qt6ct
+
+# XDG Portals
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Clipboard
+cliphist
+wl-clip-persist
+
+# Terminal Tools
+kitty
+tmux
+starship
+fastfetch
+fzf
+lsd
+bat
+
+# Development Tools
+neovim
+tree-sitter-cli
+lazygit
+pyright
+npm
+
+# Media & Documents
+mpv
+sxiv
+obsidian
+anki
+zathura
+zathura-pdf-poppler
+gimp
+7zip
+
+# Security & Passwords
+pass
+pass-otp
+pass-coffin
+veracrypt
+ssh-tools
+
+# Internet
+zen-browser-bin
+yt-x-git
+wget
+
+# LaTeX
+texlive-most
