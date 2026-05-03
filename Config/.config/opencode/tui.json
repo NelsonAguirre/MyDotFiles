@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/tui.json",
+  "theme": "neo-rose",
+  "plugin": [
+    [
+      "@nelsonaguirre/oc-plugin-neo-terminal",
+      {
+        "enabled":true,
+        "scanlines": false,
+        "scanline_speed": 0.008,
+        "vignette": 0.65,
+        "sidebar": true
+      }
+    ],
+    "opencode-subagent-statusline"
+  ]
+}
