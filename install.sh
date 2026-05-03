@@ -4,6 +4,9 @@
 
 set -e
 
+echo "🔧 Preparando directorios y ejecutando stow..."
+bash stow-prepare.sh
+
 echo "📦 Instalando paru (AUR helper)..."
 if ! command -v paru &>/dev/null; then
     git clone https://aur.archlinux.org/paru.git
