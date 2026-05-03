@@ -50,6 +50,7 @@ fastfetch
 fzf
 lsd
 bat
+atuin
 
 # Development Tools
 neovim

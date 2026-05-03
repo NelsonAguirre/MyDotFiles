@@ -14,7 +14,7 @@ else
 fi
 
 echo "🌐 Configurando NetworkManager..."
-sudo pacman -S --needed --noconfirm NetworkManager
+sudo pacman -S --needed --noconfirm networkmanager
 sudo systemctl enable NetworkManager
 
 echo "🔊 Instalando y configurando audio (PipeWire)..."
@@ -22,7 +22,7 @@ sudo pacman -S --needed --noconfirm pipewire pipewire-pulse pipewire-alsa wirepl
 systemctl --user enable pipewire pipewire-pulse wireplumber
 
 echo "🖥️ Instalando paquetes core de Hyprland..."
-paru -S --needed --noconfirm hyprland-git waybar-git hyprlock-git wlogout-git
+paru -S --needed --noconfirm hyprland waybar hyprlock wlogout
 
 echo "📦 Instalando paquetes desde packages.list..."
 if [ -f packages.list ]; then
@@ -69,7 +69,19 @@ echo "  → Configurando GTK theme y color-scheme..."
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
-gsettings set org.gnome.desktop.interface gtk-application-prefer-dark-theme true
+mkdir -p ~/.config/gtk-3.0
+GTK3_INI=~/.config/gtk-3.0/settings.ini
+if [ ! -f "$GTK3_INI" ]; then
+    echo '[Settings]' > "$GTK3_INI"
+    echo 'gtk-application-prefer-dark-theme=1' >> "$GTK3_INI"
+else
+    grep -q '^\[Settings\]' "$GTK3_INI" || echo '[Settings]' >> "$GTK3_INI"
+    if grep -q '^gtk-application-prefer-dark-theme' "$GTK3_INI"; then
+        sed -i 's/^gtk-application-prefer-dark-theme=.*/gtk-application-prefer-dark-theme=1/' "$GTK3_INI"
+    else
+        sed -i '/^\[Settings\]/a gtk-application-prefer-dark-theme=1' "$GTK3_INI"
+    fi
+fi
 
 # Configurar Qt6 si está instalado qt6ct
 if command -v qt6ct &>/dev/null; then
