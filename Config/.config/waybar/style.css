@@ -3,136 +3,136 @@
 
 /* Ventana principal */
 window#waybar {
-    background: #1a1a1a;
-    color: #c0c0c0;
-    border: 2px solid #333333;
-    border-radius: 12px;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  background: #1a1a1a;
+  color: #c0c0c0;
+  border: 2px solid #333333;
+  border-radius: 12px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Módulos generales */
 .module {
-    color: #c0c0c0;
-    padding: 0em 0.5em;
-    margin: 0.3em 0.1em;
-    font-size: 8.4px;
+  color: #c0c0c0;
+  padding: 0em 0.5em;
+  margin: 0.3em 0.1em;
+  font-size: 8.4px;
 }
 
 /* Workspaces - Hyprland convierte '/' a '__' */
 #hyprland__workspaces button {
-    padding: 0em 0.3em;
-    margin: 0.3em 0.1em;
-    color: #808080;
-    box-shadow: none;
-    text-shadow: none;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  padding: 0em 0.3em;
+  margin: 0.3em 0.1em;
+  color: #808080;
+  box-shadow: none;
+  text-shadow: none;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 #hyprland__workspaces button.active {
-    background: #4a9eff;
-    color: #1a1a1a;
-    border-radius: 5px;
-    padding: 0.2em 1.2em;
+  background: #4a9eff;
+  color: #1a1a1a;
+  border-radius: 5px;
+  padding: 0.2em 1.2em;
 }
 
 #hyprland__workspaces button:hover {
-    background: #6ab4fa;
-    color: #1a1a1a;
-    border-radius: 5px;
+  background: #6ab4fa;
+  color: #1a1a1a;
+  border-radius: 5px;
 }
 
 /* Window title */
 #hyprland__window {
-    color: #c0c0c0;
-    padding: 0em 0.5em;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #c0c0c0;
+  padding: 0em 0.5em;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Clock */
 #clock {
-    color: #c0c0c0;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #c0c0c0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* CPU y Memory */
 #cpu,
 #memory {
-    color: #a6e3a1;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #a6e3a1;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Brightness */
 #backlight {
-    color: #fab387;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #fab387;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Network */
 #network {
-    color: #89b4fa;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #89b4fa;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Audio */
 #pulseaudio {
-    color: #4a9eff;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #4a9eff;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Battery */
 #battery {
-    color: #a6e3a1;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #a6e3a1;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Power button */
 #custom-power {
-    color: #f38ba8;
-    padding: 0em 0.8em;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  color: #f38ba8;
+  padding: 0em 0.8em;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 #custom-power:hover {
-    background: #f38ba8;
-    color: #1a1a1a;
-    border-radius: 5px;
+  background: #f38ba8;
+  color: #1a1a1a;
+  border-radius: 5px;
 }
 
 /* Tooltip */
 tooltip {
-    background: #2a2a2a;
-    color: #c0c0c0;
-    border: 1px solid #333333;
-    border-radius: 8px;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  background: #2a2a2a;
+  color: #c0c0c0;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 /* Menú */
 menu {
-    background: #2a2a2a;
-    color: #c0c0c0;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 8.4px;
+  background: #2a2a2a;
+  color: #c0c0c0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 8.4px;
 }
 
 menu menuitem:hover {
-    background: #3a3a3a;
-    color: #c0c0c0;
+  background: #3a3a3a;
+  color: #c0c0c0;
 }
 
 /* Tray */
 #tray {
-    padding: 0em 0.3em;
-    font-size: 8.4px;
+  padding: 0em 0.3em;
+  font-size: 8.4px;
 }
