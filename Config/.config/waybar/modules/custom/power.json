@@ -1,5 +1,0 @@
-{
-  "format": "<span font_desc='JetBrainsMono Nerd Font 8.4'></span>",
-  "tooltip": "Power menu",
-  "on-click": "/home/nelson/.local/lib/hypr/logoutlaunch.sh"
-}
