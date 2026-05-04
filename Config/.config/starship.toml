@@ -104,9 +104,10 @@ read_only = "  "
 
 [directory.substitutions]
 "Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = " "
-"Pictures" = " "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"MyZettelkasten" = "󰠮 "
 
 [cmd_duration]
 format = " took [ $duration]($style) "
