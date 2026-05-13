@@ -12,7 +12,6 @@
         "sidebar": true
       }
     ],
-    "opencode-subagent-statusline",
-    "@slkiser/opencode-quota"
+    "opencode-subagent-statusline"
   ]
 }
