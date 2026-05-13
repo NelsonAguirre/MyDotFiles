@@ -58,6 +58,7 @@ tree-sitter-cli
 lazygit
 pyright
 npm
+fd 
 
 # Media & Documents
 mpv
