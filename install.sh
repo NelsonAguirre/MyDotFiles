@@ -98,4 +98,13 @@ icon_theme=Papirus-Dark
 EOF
 fi
 
+# Configurar aplicaciones por defecto para tipos de archivo
+if command -v xdg-mime &>/dev/null; then
+    echo "  → Configurando aplicaciones por defecto para tipos de archivo..."
+    # PDFs con Zathura
+    xdg-mime default org.pwmt.zathura.desktop application/pdf
+    # Imágenes con sxiv
+    xdg-mime default sxiv.desktop image/png image/jpeg image/gif image/webp image/bmp image/tiff image/svg+xml image/x-xpixmap
+fi
+
 echo "✅ Configuración completada. Reinicia Hyprland para aplicar cambios."

@@ -91,15 +91,15 @@ alias icat="kitty +kitten icat"
 alias matrix="unimatrix -s 95"
 alias o="xdg-open"
 alias c="clear"
+alias npm="pnpm"
 
 # variables
-export PATH=$HOME/.opencode/bin:$(go env GOPATH)/bin:$PATH
+export PATH=$HOME/.local/bin:$HOME/.npm-global/bin:$HOME/.opencode/bin:$(go env GOPATH)/bin:$PATH
 export PKMPATH=$HOME/MyZettelkasten
 
 . "$HOME/.atuin/bin/env"
 
 eval "$(atuin init zsh)"
-alias wlogout='wlogout -m 200 -c 20 -r 20'
 
 # Para que funcione nvm
 export NVM_DIR="$HOME/.config/nvm"

@@ -3,8 +3,8 @@
     "states": { "good": 95, "warning": 30, "critical": 20 },
     "format": "<span font_desc='JetBrainsMono Nerd Font 8.4'>{icon} {capacity}%</span>",
     "rotate": 0,
-    "format-charging": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰂎 {capacity}%</span>",
-    "format-plugged": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰂎 {capacity}%</span>",
+    "format-charging": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰂄 {capacity}%</span>",
+    "format-plugged": "<span font_desc='JetBrainsMono Nerd Font 8.4'>󰂃 {capacity}%</span>",
     "format-alt": "<span font_desc='JetBrainsMono Nerd Font 8.4'>{time} {icon}</span>",
     "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   }

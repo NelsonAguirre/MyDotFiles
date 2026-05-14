@@ -1,0 +1,23 @@
+{
+  "lastChangelogVersion": "0.74.0",
+  "defaultProvider": "opencode",
+  "defaultModel": "minimax-m2.5-free",
+  "defaultThinkingLevel": "high",
+  "showHardwareCursor": true,
+  "enableInstallTelemetry": false,
+  "doubleEscapeAction": "tree",
+  "theme": "neo-amber",
+  "packages": [
+    "git:github.com/hk-vk/pi-connect",
+    "npm:pi-side-chat",
+    "npm:pi-tool-display",
+    "npm:pi-mcp-adapter",
+    "npm:@plannotator/pi-extension",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-intercom"
+  ],
+  "powerline": "default",
+  "workingVibe": "noir",
+  "hideThinkingBlock": false,
+  "quietStartup": true
+}
