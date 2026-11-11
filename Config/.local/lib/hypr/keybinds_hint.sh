@@ -35,22 +35,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Directorio de configuración (usa XDG_CONFIG_HOME o ~/.config por defecto)
 confDir="${XDG_CONFIG_HOME:-$HOME/.config}"
 keyconfDir="$confDir/hypr"
-# Archivo de caché para no regenerar la lista cada vez
-kb_cache="$XDG_RUNTIME_DIR/hypr/keybinds_hint.rofi"
-
-# Crea el directorio de caché si es necesario
-mkdir -p "$(dirname "$kb_cache")"
-
 # -----------------------------------------------------------------------------
 # Generación de Lista de Atajos
 # -----------------------------------------------------------------------------
-# Intenta leer desde la caché primero; si no existe o está vacía,
-# la regenera llamando a hint-hyprland.py y guarda en caché
-output="$(if
-    ! cat "$kb_cache" 2> /dev/null
-then
-    "${SCRIPT_DIR}/hint-hyprland.py" --format rofi | tee "$kb_cache"
-fi)"
+output="$("${SCRIPT_DIR}/hint-hyprland.py" --format rofi)"
 
 # -----------------------------------------------------------------------------
 # Verificaciones de Validación
@@ -144,7 +132,10 @@ repeat=$(awk -F ':::' '{print $4}' <<< "$selected" | xargs)
 # Función RUN: Ejecuta el comando hyprctl dispatch
 # Si falla con "Not enough arguments", reinicia el script (exec $0)
 RUN() {
-    case "$(eval "hyprctl dispatch '$dispatch' '$arg'")" in *"Not enough arguments"*) exec $0 ;; esac
+    case "$dispatch" in
+        HL.Dispatcher*) hyprctl dispatch "hyde_hint_run('$arg')" ;;
+        *) case "$(eval "hyprctl dispatch '$dispatch' '$arg'")" in *"Not enough arguments"*) exec $0 ;; esac ;;
+    esac
 }
 
 # Solo ejecuta si tenemos un dispatcher válido único

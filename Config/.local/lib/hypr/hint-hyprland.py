@@ -451,7 +451,7 @@ def generate_rofi(binds):
         displayed_keys = bind["displayed_keys"]
         description = bind["description"]
         dispatcher = bind["dispatcher"]
-        arg = bind["arg"]
+        arg = bind.get("hint_token", bind["arg"])
         header1 = bind.get("header1", "")
         header2 = bind.get("header2", "")
         header3 = bind.get("header3", "")
@@ -535,6 +535,7 @@ def expand_meta_data(binds_data):
 
     # Primera pasada: recopila teclas de submapas y analiza descripciones
     for bind in binds_data:
+        bind["hint_token"] = f'{bind["modmask"]}:{bind["key"]}'
         if bind.get("has_description", False):
             # Analiza descripción para extraer encabezados
             parsed_description = parse_description(bind["description"])

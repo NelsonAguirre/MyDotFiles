@@ -1,0 +1,5 @@
+require("env_vars")
+require("startup")
+require("keybindings")
+require("windowrules")
+require("userprefs")
