@@ -36,18 +36,18 @@
 # Funciones de Ayuda y Uso
 # -----------------------------------------------------------------------------
 USAGE() {
-    cat <<-"USAGE"
-	
-	Uso: $(basename "$0") [opción]
-	
-	Opciones:
-		p	Capturar pantalla completa
-		s	Seleccionar área o ventana
-		sf	Seleccionar área con pantalla congelada
-		m	Capturar monitor enfocado
-		sc	Usar Tesseract para escanear imagen y copiar texto al portapapeles
-		sq	Escanear código QR de la captura
-	
+	cat <<-"USAGE"
+
+		Uso: $(basename "$0") [opción]
+
+		Opciones:
+			p  Capturar pantalla completa
+			s  Seleccionar área o ventana
+			sf Seleccionar área con pantalla congelada
+			m  Capturar monitor enfocado
+			sc Usar Tesseract para escanear imagen y copiar texto al portapapeles
+			sq Escanear código QR de la captura
+
 	USAGE
 }
 
@@ -59,19 +59,19 @@ SCREENSHOT_POST_COMMAND+=()
 SCREENSHOT_PRE_COMMAND+=()
 
 pre_cmd() {
-    # Ejecuta todos los comandos en SCREENSHOT_PRE_COMMAND
-    for cmd in "${SCREENSHOT_PRE_COMMAND[@]}"; do
-        eval "$cmd"
-    done
-    # Al salir, ejecuta post_cmd
-    trap 'post_cmd' EXIT
+	# Ejecuta todos los comandos en SCREENSHOT_PRE_COMMAND
+	for cmd in "${SCREENSHOT_PRE_COMMAND[@]}"; do
+		eval "$cmd"
+	done
+	# Al salir, ejecuta post_cmd
+	trap 'post_cmd' EXIT
 }
 
 post_cmd() {
-    # Ejecuta todos los comandos en SCREENSHOT_POST_COMMAND
-    for cmd in "${SCREENSHOT_POST_COMMAND[@]}"; do
-        eval "$cmd"
-    done
+	# Ejecuta todos los comandos en SCREENSHOT_POST_COMMAND
+	for cmd in "${SCREENSHOT_POST_COMMAND[@]}"; do
+		eval "$cmd"
+	done
 }
 
 # -----------------------------------------------------------------------------
@@ -82,7 +82,7 @@ temp_screenshot="${XDG_RUNTIME_DIR:-/tmp}/screenshot.png"
 
 # Directorio de imágenes (por defecto: ~/Pictures/Screenshots)
 if [ -z "$XDG_PICTURES_DIR" ]; then
-    XDG_PICTURES_DIR="$HOME/Pictures"
+	XDG_PICTURES_DIR="$HOME/Pictures"
 fi
 
 # Directorio donde guardar capturas
@@ -100,25 +100,25 @@ annotation_args=("-o" "$save_dir/$save_file" "-f" "$temp_screenshot")
 
 # Si no se especifica herramienta, detecta automáticamente
 if [[ -z $annotation_tool ]]; then
-    if command -v swappy &> /dev/null; then
-        annotation_tool="swappy"
-    elif command -v satty &> /dev/null; then
-        annotation_tool="satty"
-    fi
+	if command -v swappy &>/dev/null; then
+		annotation_tool="swappy"
+	elif command -v satty &>/dev/null; then
+		annotation_tool="satty"
+	fi
 fi
 
 # Configuración de Swappy
 if [[ $annotation_tool == "swappy" ]]; then
-    swpy_dir="$confDir/swappy"
-    mkdir -p "$swpy_dir"
-    # Crea archivo de configuración para Swappy
-    echo -e "[Default]\nsave_dir=$save_dir\nsave_filename_format=$save_file" > "$swpy_dir"/config
+	swpy_dir="$confDir/swappy"
+	mkdir -p "$swpy_dir"
+	# Crea archivo de configuración para Swappy
+	echo -e "[Default]\nsave_dir=$save_dir\nsave_filename_format=$save_file" >"$swpy_dir"/config
 fi
 
 # Configuración de Satty
 if [[ $annotation_tool == "satty" ]]; then
-    # Satty puede copiar al portapapeles automáticamente
-    annotation_args+=("--copy-command" "wl-copy")
+	# Satty puede copiar al portapapeles automáticamente
+	annotation_args+=("--copy-command" "wl-copy")
 fi
 
 # Agrega argumentos personalizados si existen
@@ -128,118 +128,118 @@ fi
 # Función: Tomar Captura de Pantalla
 # -----------------------------------------------------------------------------
 take_screenshot() {
-    local mode=$1
-    shift
-    local extra_args=("$@")
-    
-    # Ejecuta grimblast para tomar la captura
-    if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
-        # Verifica si la anotación está habilitada
-        [[ ${SCREENSHOT_ANNOTATION_ENABLED} == false ]] && return 0
-        
-        # Abre herramienta de anotación
-        if ! "$annotation_tool" "${annotation_args[@]}"; then
-            notify-send -a "Alerta" "Error al abrir herramienta de anotación" -i "dialog-error" -u normal
-            return 1
-        fi
-    else
-        notify-send -a "Alerta" "Error al tomar captura" -i "dialog-error" -u normal
-        return 1
-    fi
+	local mode=$1
+	shift
+	local extra_args=("$@")
+
+	# Ejecuta grimblast para tomar la captura
+	if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
+		# Verifica si la anotación está habilitada
+		[[ ${SCREENSHOT_ANNOTATION_ENABLED} == false ]] && return 0
+
+		# Abre herramienta de anotación
+		if ! "$annotation_tool" "${annotation_args[@]}"; then
+			notify-send -a "Alerta" "Error al abrir herramienta de anotación" -i "dialog-error" -u normal
+			return 1
+		fi
+	else
+		notify-send -a "Alerta" "Error al tomar captura" -i "dialog-error" -u normal
+		return 1
+	fi
 }
 
 # -----------------------------------------------------------------------------
 # Función: Captura con OCR (Reconocimiento de Texto)
 # -----------------------------------------------------------------------------
 ocr_screenshot() {
-    local mode=$1
-    shift
-    local extra_args=("$@")
-    
-    # Toma la captura
-    if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
-        # Carga configuración de OCR
-        local ocr_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/ocr.sh"
-        
-        if [ -f "$ocr_script" ]; then
-            source "$ocr_script"
-            echo "Realizando OCR en $temp_screenshot"
-            notify-send "OCR" "Procesando imagen..." -i "document-scan" -u normal
-            
-            if ! ocr_extract "$temp_screenshot"; then
-                notify-send -a "Alerta" "Error en extracción OCR" -i "dialog-error" -u normal
-                return 1
-            fi
-        else:
-            notify-send -a "Alerta" "ocr.sh no encontrado" -i "dialog-error" -u normal
-            return 1
-        fi
-    else:
-        notify-send -a "Alerta" "Error al tomar captura para OCR" -i "dialog-error" -u normal
-        return 1
-    fi
+	local mode=$1
+	shift
+	local extra_args=("$@")
+
+	# Toma la captura
+	if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
+		# Carga configuración de OCR
+		local ocr_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ocr.sh"
+
+		if [ -f "$ocr_script" ]; then
+			source "$ocr_script"
+			echo "Realizando OCR en $temp_screenshot"
+			notify-send "OCR" "Procesando imagen..." -i "document-scan" -u normal
+
+			if ! ocr_extract "$temp_screenshot"; then
+				notify-send -a "Alerta" "Error en extracción OCR" -i "dialog-error" -u normal
+				return 1
+			fi
+		else
+			notify-send -a "Alerta" "ocr.sh no encontrado" -i "dialog-error" -u normal
+			return 1
+		fi
+	else
+		notify-send -a "Alerta" "Error al tomar captura para OCR" -i "dialog-error" -u normal
+		return 1
+	fi
 }
 
 # -----------------------------------------------------------------------------
 # Función: Captura con Escaneo QR
 # -----------------------------------------------------------------------------
 qr_screenshot() {
-    local mode=$1
-    shift
-    local extra_args=("$@")
-    
-    if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
-        # Carga script de QR
-        local qr_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qr.sh"
-        
-        if [ -f "$qr_script" ]; then
-            source "$qr_script"
-            echo "Escaneando QR en $temp_screenshot"
-            notify-send "QR Scan" "Procesando imagen..." -i "document-scan" -u normal
-            
-            if ! qr_extract "$temp_screenshot"; then
-                notify-send -a "Alerta" "Error extrayendo QR" -i "dialog-error" -u normal
-                return 1
-            fi
-        else:
-            notify-send -a "Alerta" "qr.sh no encontrado" -i "dialog-error" -u normal
-            return 1
-        fi
-    else:
-        notify-send -a "Alerta" "Error al tomar captura para QR" -i "dialog-error" -u normal
-        return 1
-    fi
+	local mode=$1
+	shift
+	local extra_args=("$@")
+
+	if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
+		# Carga script de QR
+		local qr_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qr.sh"
+
+		if [ -f "$qr_script" ]; then
+			source "$qr_script"
+			echo "Escaneando QR en $temp_screenshot"
+			notify-send "QR Scan" "Procesando imagen..." -i "document-scan" -u normal
+
+			if ! qr_extract "$temp_screenshot"; then
+				notify-send -a "Alerta" "Error extrayendo QR" -i "dialog-error" -u normal
+				return 1
+			fi
+		else
+			notify-send -a "Alerta" "qr.sh no encontrado" -i "dialog-error" -u normal
+			return 1
+		fi
+	else
+		notify-send -a "Alerta" "Error al tomar captura para QR" -i "dialog-error" -u normal
+		return 1
+	fi
 }
 
 # -----------------------------------------------------------------------------
 # Función: Captura con Escaneo QR
 # -----------------------------------------------------------------------------
 qr_screenshot() {
-    local mode=$1
-    shift
-    local extra_args=("$@")
-    
-    if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
-        # Carga script de QR
-        local qr_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qr.sh"
-        
-        if [ -f "$qr_script" ]; then
-            source "$qr_script"
-            echo "Escaneando QR en $temp_screenshot"
-            notify-send "QR Scan" "Procesando imagen..." -i "document-scan" -u normal
-            
-             if ! qr_extract "$temp_screenshot"; then
-                 notify-send -a "Alerta" "Error extrayendo QR" -i "dialog-error" -u normal
-                 return 1
-             fi
-         else
-             notify-send -a "Alerta" "qr.sh no encontrado" -i "dialog-error" -u normal
-             return 1
-         fi
-     else
-        notify-send -a "Alerta" "Error al tomar captura para QR" -e -i "dialog-error"
-        return 1
-    fi
+	local mode=$1
+	shift
+	local extra_args=("$@")
+
+	if grimblast "${extra_args[@]}" copysave "$mode" "$temp_screenshot"; then
+		# Carga script de QR
+		local qr_script="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qr.sh"
+
+		if [ -f "$qr_script" ]; then
+			source "$qr_script"
+			echo "Escaneando QR en $temp_screenshot"
+			notify-send "QR Scan" "Procesando imagen..." -i "document-scan" -u normal
+
+			if ! qr_extract "$temp_screenshot"; then
+				notify-send -a "Alerta" "Error extrayendo QR" -i "dialog-error" -u normal
+				return 1
+			fi
+		else
+			notify-send -a "Alerta" "qr.sh no encontrado" -i "dialog-error" -u normal
+			return 1
+		fi
+	else
+		notify-send -a "Alerta" "Error al tomar captura para QR" -e -i "dialog-error"
+		return 1
+	fi
 }
 
 # -----------------------------------------------------------------------------
@@ -253,13 +253,13 @@ pre_cmd
 
 # Procesa argumento de línea de comandos
 case $1 in
-    p) take_screenshot "screen" ;;
-    s) take_screenshot "area" ;;
-    sf) take_screenshot "area" "--freeze" ;;
-    m) take_screenshot "output" ;;
-    sc) ocr_screenshot "area" "--freeze" ;;
-    sq) qr_screenshot "area" "--freeze" ;;
-    *) USAGE ;;
+p) take_screenshot "screen" ;;
+s) take_screenshot "area" ;;
+sf) take_screenshot "area" "--freeze" ;;
+m) take_screenshot "output" ;;
+sc) ocr_screenshot "area" "--freeze" ;;
+sq) qr_screenshot "area" "--freeze" ;;
+*) USAGE ;;
 esac
 
 # Limpieza: elimina archivo temporal
@@ -267,5 +267,5 @@ esac
 
 # Notifica si se guardó la captura
 if [ -f "$save_dir/$save_file" ]; then
-    notify-send -u normal -a "Alerta" -i "$save_dir/$save_file" "Guardado en $save_dir"
+	notify-send -u normal -a "Alerta" -i "$save_dir/$save_file" "Guardado en $save_dir"
 fi

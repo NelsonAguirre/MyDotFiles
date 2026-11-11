@@ -3,7 +3,7 @@
 # Audio Record - Grabación de audio del sistema con FFmpeg para Hyprland
 # =============================================================================
 # Uso:
-#   audiorecord.sh [--copy-path]
+#   audiorecord.sh [--copy-path] [--save-dir RUTA]
 #
 # Si ya hay una grabación activa, cualquier invocación del script la detiene.
 # Al finalizar, valida con ffprobe que el archivo tenga stream de audio.
@@ -25,10 +25,11 @@ notify() {
 
 usage() {
 	cat <<USAGE
-Uso: $(basename "$0") [--copy-path]
+Uso: $(basename "$0") [--copy-path] [--save-dir RUTA]
 
 Opciones:
-  --copy-path  Copia al portapapeles la ruta completa del audio al finalizar
+  --copy-path       Copia al portapapeles la ruta completa del audio al finalizar
+  --save-dir RUTA   Guarda el audio en la carpeta indicada
 USAGE
 }
 
@@ -124,10 +125,27 @@ get_default_sink_monitor() {
 parse_args() {
 	COPY_PATH="0"
 
-	for arg in "$@"; do
-		case "$arg" in
+	while (($#)); do
+		case "$1" in
 		--copy-path)
 			COPY_PATH="1"
+			shift
+			;;
+		--save-dir)
+			if [[ $# -lt 2 || -z "$2" ]]; then
+				usage
+				exit 1
+			fi
+			SAVE_DIR="$2"
+			shift 2
+			;;
+		--save-dir=*)
+			SAVE_DIR="${1#--save-dir=}"
+			if [[ -z "$SAVE_DIR" ]]; then
+				usage
+				exit 1
+			fi
+			shift
 			;;
 		-h | --help)
 			usage

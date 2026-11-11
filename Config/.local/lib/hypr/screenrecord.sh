@@ -3,17 +3,17 @@
 # Screen Record - Grabación de pantalla con wf-recorder para Hyprland
 # =============================================================================
 # Uso:
-#   screenrecord.sh screen [--copy-path]      # Pantalla completa + audio sistema
-#   screenrecord.sh area [--copy-path]        # Selección + audio sistema
-#   screenrecord.sh screen-mic [--copy-path]  # Pantalla completa + micrófono
-#   screenrecord.sh area-mic [--copy-path]    # Selección + micrófono
+#   screenrecord.sh screen [--copy-path] [--save-dir RUTA]      # Pantalla completa + audio sistema
+#   screenrecord.sh area [--copy-path] [--save-dir RUTA]        # Selección + audio sistema
+#   screenrecord.sh screen-mic [--copy-path] [--save-dir RUTA]  # Pantalla completa + micrófono
+#   screenrecord.sh area-mic [--copy-path] [--save-dir RUTA]    # Selección + micrófono
 #
 # Si ya hay una grabación activa, cualquier invocación del script la detiene.
 # Al finalizar, valida con ffprobe que el archivo tenga stream de vídeo y audio.
 #
 # Color:
-#   Usa libx264rgb + bgr0 para evitar la conversión RGB→YUV de H.264 normal,
-#   que puede producir grabaciones con aspecto grisáceo/lavado.
+#   Usa H.264 con yuv420p para máxima compatibilidad con reproductores HTML5
+#   como Obsidian/Electron/Chromium.
 # =============================================================================
 
 set -u
@@ -30,9 +30,30 @@ notify() {
 	notify-send -a "$APP_NAME" "$@" 2>/dev/null || true
 }
 
+notify_countdown() {
+	local title="$1"
+	local body="$2"
+	local notification_id=""
+
+	if notification_id="$(notify-send -a "$APP_NAME" -p -t 900 "$title" "$body" 2>/dev/null)"; then
+		sleep 1.1
+		if [[ "$notification_id" =~ ^[0-9]+$ ]] && command -v gdbus >/dev/null 2>&1; then
+			gdbus call \
+				--session \
+				--dest org.freedesktop.Notifications \
+				--object-path /org/freedesktop/Notifications \
+				--method org.freedesktop.Notifications.CloseNotification \
+				"$notification_id" >/dev/null 2>&1 || true
+		fi
+	else
+		notify "$title" "$body"
+		sleep 1.1
+	fi
+}
+
 usage() {
 	cat <<USAGE
-Uso: $(basename "$0") <modo> [--copy-path]
+Uso: $(basename "$0") <modo> [--copy-path] [--save-dir RUTA]
 
 Modos:
   screen       Pantalla completa + audio del sistema
@@ -41,7 +62,8 @@ Modos:
   area-mic     Selección de área + micrófono
 
 Opciones:
-  --copy-path  Copia al portapapeles la ruta completa del vídeo al finalizar
+  --copy-path       Copia al portapapeles la ruta completa del vídeo al finalizar
+  --save-dir RUTA   Guarda el vídeo en la carpeta indicada
 USAGE
 }
 
@@ -158,13 +180,31 @@ parse_args() {
 	MODE=""
 	COPY_PATH="0"
 
-	for arg in "$@"; do
-		case "$arg" in
+	while (($#)); do
+		case "$1" in
 		screen | area | screen-mic | area-mic)
-			MODE="$arg"
+			MODE="$1"
+			shift
 			;;
 		--copy-path)
 			COPY_PATH="1"
+			shift
+			;;
+		--save-dir)
+			if [[ $# -lt 2 || -z "$2" ]]; then
+				usage
+				exit 1
+			fi
+			SAVE_DIR="$2"
+			shift 2
+			;;
+		--save-dir=*)
+			SAVE_DIR="${1#--save-dir=}"
+			if [[ -z "$SAVE_DIR" ]]; then
+				usage
+				exit 1
+			fi
+			shift
 			;;
 		-h | --help)
 			usage
@@ -240,15 +280,17 @@ start_recording() {
 
 	local args=(
 		--audio="$audio_device"
-		-c libx264rgb
-		-x bgr0
-		-p preset=superfast
-		-p crf=20
+		-c libx264
+		-x yuv420p
+		-p preset=veryfast
+		-p crf=23
 		-f "$output"
 	)
 	if [[ "$capture_mode" == "area" ]]; then
 		args+=(-g "$geometry")
 	fi
+
+	notify_countdown "Grabación iniciará" "$label\nLa notificación se cerrará antes de grabar"
 
 	: >"$LOG_FILE"
 	wf-recorder "${args[@]}" >"$LOG_FILE" 2>&1 &
@@ -266,8 +308,6 @@ start_recording() {
 		notify "No se pudo iniciar grabación" "${log_excerpt:-wf-recorder terminó inmediatamente}"
 		exit 1
 	fi
-
-	notify "Grabando" "$label\nAudio: $audio_device\n$output"
 
 	wait "$recorder_pid"
 	local status=$?
